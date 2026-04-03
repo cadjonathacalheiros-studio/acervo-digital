@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Loja Digital</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#f4f1ec; --bg2:#eae6de; --ink:#1c1917; --ink2:#57534e; --ink3:#a8a29e;
-  --accent:#dc2626; --accent-h:#b91c1c; --card:#ffffff;
-  --border:rgba(28,25,23,.1); --radius:14px; --header-h:64px;
+:root{
+  --bg:#f4f1ec;--bg2:#eae6de;--ink:#1c1917;--ink2:#57534e;--ink3:#a8a29e;
+  --accent:#dc2626;--accent-h:#b91c1c;--card:#fff;
+  --border:rgba(28,25,23,.1);--radius:14px;--header-h:64px;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -31,10 +31,10 @@ header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(
 .hero h1 em{color:var(--accent);font-style:normal;}
 .hero p{color:rgba(255,255,255,.5);font-size:clamp(.88rem,2vw,.98rem);max-width:400px;margin:0 auto;line-height:1.65;}
 
-/* AD SLOT */
+/* AD SLOTS */
+.ad-wrap{padding:16px 24px 0;}
 .ad-slot{border:1px dashed rgba(28,25,23,.12);border-radius:12px;background:rgba(28,25,23,.02);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;padding:14px;min-height:80px;}
 .ad-slot small{font-size:.62rem;opacity:.45;}
-.ad-wrap{padding:16px 24px 0;}
 
 /* SEARCH */
 .search-wrap{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:var(--header-h);z-index:90;}
@@ -44,16 +44,16 @@ header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(
 .search-box svg{margin:0 12px;flex-shrink:0;color:var(--ink3);}
 .search-box input{flex:1;border:none;outline:none;background:transparent;font-family:'Instrument Sans',sans-serif;font-size:.9rem;color:var(--ink);padding:11px 14px 11px 0;}
 .search-box input::placeholder{color:var(--ink3);}
-.clear-btn{background:none;border:none;cursor:pointer;color:var(--ink3);padding:0 12px;font-size:1.2rem;line-height:1;transition:color .15s;}
+.clear-btn{background:none;border:none;cursor:pointer;color:var(--ink3);padding:0 12px;font-size:1.3rem;line-height:1;transition:color .15s;}
 .clear-btn:hover{color:var(--ink);}
-.filter-select{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Instrument Sans',sans-serif;font-size:.88rem;color:var(--ink);cursor:pointer;outline:none;transition:border-color .2s;min-width:150px;}
+.filter-select{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Instrument Sans',sans-serif;font-size:.88rem;color:var(--ink);cursor:pointer;outline:none;min-width:150px;}
 .filter-select:focus{border-color:var(--accent);}
 
 /* CATEGORIES */
 .cat-wrap{max-width:960px;margin:0 auto;padding:14px 24px 0;}
 .cat-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px;}
 .cat-pills::-webkit-scrollbar{display:none;}
-.cat-pill{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:40px;padding:6px 16px;font-size:.8rem;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Instrument Sans',sans-serif;}
+.cat-pill{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:40px;padding:6px 16px;font-size:.8rem;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Instrument Sans',sans-serif;border:1px solid var(--border);}
 .cat-pill:hover{border-color:var(--ink3);color:var(--ink);}
 .cat-pill.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 
@@ -76,13 +76,19 @@ header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(
 .card-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:20px;}
 .card-body{padding:15px 17px 17px;flex:1;display:flex;flex-direction:column;gap:5px;}
 .card-cat{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.card-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.95rem;line-height:1.35;color:var(--ink);}
+.card-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.95rem;line-height:1.35;}
 .card-desc{font-size:.79rem;color:var(--ink3);line-height:1.55;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:11px;margin-top:8px;border-top:1px solid var(--border);}
-.card-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.18rem;color:var(--ink);}
+.card-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.18rem;}
 .card-price .curr{font-size:.7rem;font-weight:600;opacity:.6;margin-right:2px;}
 .btn-buy{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-family:'Instrument Sans',sans-serif;font-size:.79rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s;display:flex;align-items:center;gap:5px;}
 .btn-buy:hover{background:var(--accent-h);transform:scale(1.04);}
+
+/* LOADING */
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;gap:14px;grid-column:1/-1;}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading p{color:var(--ink3);font-size:.88rem;}
 
 /* EMPTY */
 .empty{grid-column:1/-1;text-align:center;padding:70px 20px;}
@@ -110,9 +116,7 @@ footer strong{color:rgba(255,255,255,.65);}
   .card-price{font-size:1rem;}
   .btn-buy{padding:7px 10px;font-size:.75rem;}
 }
-@media(max-width:380px){
-  .grid{grid-template-columns:1fr;}
-}
+@media(max-width:380px){.grid{grid-template-columns:1fr;}}
 ::-webkit-scrollbar{width:5px;height:5px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--bg2);border-radius:3px;}
@@ -135,7 +139,6 @@ footer strong{color:rgba(255,255,255,.65);}
   <p id="hero-desc">Cursos, e-books e ferramentas selecionados para acelerar o seu crescimento.</p>
 </section>
 
-<!-- AD TOP -->
 <div class="ad-wrap">
   <div class="ad-slot">
     <!-- Cole o código Google AdSense 728×90 aqui -->
@@ -148,7 +151,7 @@ footer strong{color:rgba(255,255,255,.65);}
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <input type="text" id="search-input" placeholder="Buscar produtos…" oninput="applyFilters()" autocomplete="off"/>
-      <button class="clear-btn" onclick="clearSearch()" title="Limpar busca">×</button>
+      <button class="clear-btn" onclick="clearSearch()" title="Limpar">×</button>
     </div>
     <select class="filter-select" id="sort-select" onchange="applyFilters()">
       <option value="newest">Mais recentes</option>
@@ -161,18 +164,17 @@ footer strong{color:rgba(255,255,255,.65);}
 
 <div class="cat-wrap">
   <div class="cat-pills" id="cat-pills">
-    <button class="cat-pill active" data-cat="all" onclick="selectCat('all',this)">Todos</button>
+    <button class="cat-pill active" onclick="selectCat('all',this)">Todos</button>
   </div>
 </div>
 
 <div class="main">
-  <div class="results-bar">
-    <span id="results-count">0 produtos</span>
+  <div class="results-bar"><span id="results-count"></span></div>
+  <div class="grid" id="grid">
+    <div class="loading"><div class="spinner"></div><p>Carregando produtos…</p></div>
   </div>
-  <div class="grid" id="grid"></div>
 </div>
 
-<!-- AD BOTTOM -->
 <div class="ad-wrap" style="padding-bottom:24px;">
   <div class="ad-slot">
     <!-- Cole o código Google AdSense 728×90 aqui -->
@@ -185,92 +187,157 @@ footer strong{color:rgba(255,255,255,.65);}
 </footer>
 
 <script>
-let products=[], activeCat='all';
+// ══════════════════════════════════════════════
+//  FIREBASE REALTIME DATABASE
+//  URL do seu projeto
+// ══════════════════════════════════════════════
+const DB = "https://acervo-digital-40f39-default-rtdb.firebaseio.com";
 
-function load(){
-  products=JSON.parse(localStorage.getItem('ld_products')||'[]');
-  const s=JSON.parse(localStorage.getItem('ld_settings')||'{}');
-  if(s.name){
-    document.getElementById('store-name').textContent=s.name;
-    document.getElementById('footer-store').textContent=s.name;
-    document.title=s.name;
-  }
-  if(s.heroTitle) document.getElementById('hero-title').innerHTML=s.heroTitle;
-  if(s.heroDesc) document.getElementById('hero-desc').textContent=s.heroDesc;
+let allProducts = [];
+let activeCat   = 'all';
+
+// ── FETCH SETTINGS ──────────────────────────
+async function loadSettings() {
+  try {
+    const r = await fetch(`${DB}/settings.json`);
+    const s = await r.json();
+    if (!s) return;
+    if (s.name) {
+      document.getElementById('store-name').textContent   = s.name;
+      document.getElementById('footer-store').textContent = s.name;
+      document.title = s.name;
+    }
+    if (s.heroTitle) document.getElementById('hero-title').innerHTML  = s.heroTitle;
+    if (s.heroDesc)  document.getElementById('hero-desc').textContent = s.heroDesc;
+  } catch(e) { console.warn('settings:', e); }
 }
 
-function buildCats(){
-  const cats=[...new Set(products.map(p=>p.category).filter(Boolean))];
-  const strip=document.getElementById('cat-pills');
-  strip.innerHTML=`<button class="cat-pill ${activeCat==='all'?'active':''}" onclick="selectCat('all',this)">Todos</button>`;
-  cats.forEach(c=>{
-    const b=document.createElement('button');
-    b.className='cat-pill'+(activeCat===c?' active':'');
-    b.textContent=c; b.onclick=()=>selectCat(c,b);
+// ── FETCH PRODUCTS ───────────────────────────
+async function loadProducts() {
+  try {
+    const r    = await fetch(`${DB}/products.json`);
+    const data = await r.json();
+
+    if (!data) { allProducts = []; renderAll(); return; }
+
+    // Firebase retorna um objeto { key: {...}, key: {...} }
+    allProducts = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+
+    // Mais recentes primeiro (por createdAt ou pela chave)
+    allProducts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    buildCats();
+    applyFilters();
+  } catch(e) {
+    console.error('Erro ao carregar produtos:', e);
+    document.getElementById('grid').innerHTML = `
+      <div class="empty">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <h3>Erro ao carregar</h3>
+        <p>Verifique a conexão ou as regras do Firebase.</p>
+      </div>`;
+  }
+}
+
+// ── CATEGORIAS ───────────────────────────────
+function buildCats() {
+  const cats = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
+  const strip = document.getElementById('cat-pills');
+  strip.innerHTML = `<button class="cat-pill ${activeCat==='all'?'active':''}" onclick="selectCat('all',this)">Todos</button>`;
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'cat-pill' + (activeCat === c ? ' active' : '');
+    b.textContent = c;
+    b.onclick = () => selectCat(c, b);
     strip.appendChild(b);
   });
 }
 
-function selectCat(cat,el){
-  activeCat=cat;
-  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));
+function selectCat(cat, el) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   applyFilters();
 }
 
-function applyFilters(){
-  const q=document.getElementById('search-input').value.trim().toLowerCase();
-  const sort=document.getElementById('sort-select').value;
-  let list=[...products];
-  if(activeCat!=='all') list=list.filter(p=>p.category===activeCat);
-  if(q) list=list.filter(p=>(p.title||'').toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));
-  if(sort==='price-asc') list.sort((a,b)=>price(a)-price(b));
-  else if(sort==='price-desc') list.sort((a,b)=>price(b)-price(a));
-  else if(sort==='az') list.sort((a,b)=>(a.title||'').localeCompare(b.title||'','pt'));
-  const n=list.length;
-  document.getElementById('results-count').textContent=n===1?'1 produto':`${n} produtos`;
+// ── FILTROS ──────────────────────────────────
+function applyFilters() {
+  const q    = (document.getElementById('search-input').value || '').toLowerCase();
+  const sort = document.getElementById('sort-select').value;
+  let list   = [...allProducts];
+
+  if (activeCat !== 'all') list = list.filter(p => p.category === activeCat);
+  if (q) list = list.filter(p =>
+    (p.title||'').toLowerCase().includes(q) ||
+    (p.desc||'').toLowerCase().includes(q)  ||
+    (p.category||'').toLowerCase().includes(q)
+  );
+  if (sort === 'price-asc')  list.sort((a,b) => toNum(a.price) - toNum(b.price));
+  if (sort === 'price-desc') list.sort((a,b) => toNum(b.price) - toNum(a.price));
+  if (sort === 'az')         list.sort((a,b) => (a.title||'').localeCompare(b.title||'','pt'));
+
+  const n = list.length;
+  document.getElementById('results-count').textContent = n === 1 ? '1 produto' : `${n} produtos`;
   renderGrid(list);
 }
 
-function price(p){return parseFloat(String(p.price||'0').replace(/[^\d,\.]/g,'').replace(',','.'))||0;}
+function renderAll() {
+  buildCats(); applyFilters();
+}
 
-function renderGrid(list){
-  const g=document.getElementById('grid');
-  if(!list.length){
-    g.innerHTML=`<div class="empty">
-      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <h3>Nenhum produto encontrado</h3>
-      <p>Tente outros termos ou selecione outra categoria.</p>
-    </div>`;
+function clearSearch() {
+  document.getElementById('search-input').value = '';
+  applyFilters();
+}
+
+// ── RENDER ───────────────────────────────────
+function renderGrid(list) {
+  const g = document.getElementById('grid');
+  if (!list.length) {
+    g.innerHTML = `
+      <div class="empty">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Tente outros termos ou outra categoria.</p>
+      </div>`;
     return;
   }
-  g.innerHTML=list.map((p,i)=>`
+  g.innerHTML = list.map((p, i) => `
     <a class="card" href="${x(p.url)}" target="_blank" rel="noopener" style="animation-delay:${i*.05}s">
       <div class="card-img">
-        ${p.image?`<img src="${x(p.image)}" alt="${x(p.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=card-no-img><svg width=36 height=36 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/><circle cx=8.5 cy=8.5 r=1.5/><path d=&quot;M21 15l-5-5L5 21&quot;/></svg></div>'"/>`
-          :`<div class="card-no-img"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>`}
-        ${p.category?`<span class="card-badge">${x(p.category)}</span>`:''}
+        ${p.image
+          ? `<img src="${x(p.image)}" alt="${x(p.title)}" loading="lazy"
+               onerror="this.parentElement.innerHTML='<div class=card-no-img><svg width=36 height=36 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/></svg></div>'">`
+          : `<div class="card-no-img"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>`}
+        ${p.category ? `<span class="card-badge">${x(p.category)}</span>` : ''}
       </div>
       <div class="card-body">
-        ${p.category?`<div class="card-cat">${x(p.category)}</div>`:''}
+        ${p.category ? `<div class="card-cat">${x(p.category)}</div>` : ''}
         <div class="card-title">${x(p.title)}</div>
-        ${p.desc?`<div class="card-desc">${x(p.desc)}</div>`:''}
+        ${p.desc ? `<div class="card-desc">${x(p.desc)}</div>` : ''}
         <div class="card-footer">
           <div class="card-price"><span class="curr">R$</span>${x(p.price||'—')}</div>
           <button class="btn-buy" onclick="event.preventDefault();window.open('${x(p.url)}','_blank')">
-            Comprar <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Comprar
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
       </div>
     </a>`).join('');
 }
 
-function clearSearch(){document.getElementById('search-input').value='';applyFilters();}
-function x(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+// ── HELPERS ──────────────────────────────────
+function toNum(s) { return parseFloat(String(s||'0').replace(/[^\d,\.]/g,'').replace(',','.'))||0; }
+function x(s)     { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
-document.getElementById('yr').textContent=new Date().getFullYear();
-load(); buildCats(); applyFilters();
-window.addEventListener('storage',()=>{load();buildCats();applyFilters();});
+// ── INIT ─────────────────────────────────────
+document.getElementById('yr').textContent = new Date().getFullYear();
+loadSettings();
+loadProducts();
 </script>
 </body>
 </html>
