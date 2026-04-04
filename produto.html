@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ═══════════════════════════════════════════════════
+     Open Graph / Twitter Card — preenchidos via JS
+     Essas meta tags fazem a imagem aparecer ao colar
+     o link no WhatsApp, Instagram, Facebook, etc.
+════════════════════════════════════════════════════ -->
+<meta property="og:type"        content="product">
+<meta property="og:site_name"   content="Loja Digital" id="og-site">
+<meta property="og:title"       content="Produto" id="og-title">
+<meta property="og:description" content=""         id="og-desc">
+<meta property="og:image"       content=""         id="og-image">
+<meta property="og:url"         content=""         id="og-url">
+<meta name="twitter:card"       content="summary_large_image">
+<meta name="twitter:title"      content=""         id="tw-title">
+<meta name="twitter:description"content=""         id="tw-desc">
+<meta name="twitter:image"      content=""         id="tw-image">
+<meta name="description"        content=""         id="meta-desc">
+
 <title>Produto · Loja Digital</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -15,110 +33,168 @@
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--ink);font-family:'Instrument Sans',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
 
-/* HEADER */
+/* ── HEADER ── */
 header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(244,241,236,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;}
 .logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;}
 .logo-dot{width:9px;height:9px;background:var(--accent);border-radius:50%;flex-shrink:0;}
 .header-spacer{flex:1;}
 .back-link{font-size:.82rem;color:var(--ink2);text-decoration:none;display:flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;transition:all .2s;white-space:nowrap;}
 .back-link:hover{color:var(--ink);border-color:var(--ink3);}
-.back-link svg{flex-shrink:0;}
 
-/* BREADCRUMB */
-.breadcrumb{max-width:900px;margin:0 auto;padding:16px 24px 0;display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ink3);}
+/* ── BREADCRUMB ── */
+.breadcrumb{max-width:960px;margin:0 auto;padding:16px 24px 0;display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ink3);flex-wrap:wrap;}
 .breadcrumb a{color:var(--ink3);text-decoration:none;transition:color .15s;}
 .breadcrumb a:hover{color:var(--accent);}
-.breadcrumb span{opacity:.5;}
+.breadcrumb .sep{opacity:.4;}
 
-/* AD */
-.ad-wrap{padding:16px 24px 0;max-width:900px;margin:0 auto;}
+/* ── AD ── */
+.ad-wrap{padding:14px 24px 0;max-width:960px;margin:0 auto;}
 .ad-slot{border:1px dashed rgba(28,25,23,.12);border-radius:12px;background:rgba(28,25,23,.02);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;padding:14px;min-height:80px;}
 .ad-slot small{font-size:.62rem;opacity:.45;}
 
-/* MAIN LAYOUT */
-.main{max-width:900px;margin:0 auto;padding:24px 24px 80px;display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start;}
+/* ── MAIN LAYOUT ── */
+.main{max-width:960px;margin:0 auto;padding:24px 24px 80px;display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;}
 
-/* IMAGE SIDE */
-.product-image-wrap{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg2);aspect-ratio:16/9;box-shadow:0 8px 40px rgba(28,25,23,.1);}
+/* ── LEFT COLUMN ── */
+.left-col{display:flex;flex-direction:column;gap:20px;}
+
+/* ── PRODUCT IMAGE ── */
+.product-image-wrap{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg2);aspect-ratio:16/9;box-shadow:0 8px 40px rgba(28,25,23,.1);width:100%;}
 .product-image-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
 .product-no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink3);background:linear-gradient(135deg,var(--bg2),var(--bg));}
 .product-cat-badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
 
-/* INFO CARD (sticky sidebar) */
-.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:sticky;top:calc(var(--header-h) + 20px);box-shadow:0 4px 24px rgba(28,25,23,.07);}
+/* ── SHARE BAR ── */
+.share-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;}
+.share-label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;}
+.share-buttons{display:flex;gap:8px;flex-wrap:wrap;}
+.share-btn{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-family:'Instrument Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--bg);text-decoration:none;color:var(--ink2);transition:all .2s;white-space:nowrap;}
+.share-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(28,25,23,.1);}
+.share-btn svg{flex-shrink:0;}
+
+/* WhatsApp */
+.share-btn.wa{background:#f0fdf4;border-color:#bbf7d0;color:#15803d;}
+.share-btn.wa:hover{background:#dcfce7;border-color:#86efac;}
+/* Facebook */
+.share-btn.fb{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
+.share-btn.fb:hover{background:#dbeafe;border-color:#93c5fd;}
+/* Twitter/X */
+.share-btn.tw{background:#f8fafc;border-color:#e2e8f0;color:#0f172a;}
+.share-btn.tw:hover{background:#f1f5f9;border-color:#cbd5e1;}
+/* Telegram */
+.share-btn.tg{background:#f0f9ff;border-color:#bae6fd;color:#0369a1;}
+.share-btn.tg:hover{background:#e0f2fe;border-color:#7dd3fc;}
+/* Instagram */
+.share-btn.ig{background:#fdf4ff;border-color:#e9d5ff;color:#7e22ce;}
+.share-btn.ig:hover{background:#f3e8ff;border-color:#d8b4fe;}
+.share-btn.ig.copied{background:#fdf4ff;border-color:#c084fc;color:#7e22ce;}
+/* Copy link */
+.share-btn.copy{background:var(--bg2);border-color:var(--border);color:var(--ink2);}
+.share-btn.copy:hover{background:var(--bg);border-color:var(--ink3);color:var(--ink);}
+.share-btn.copy.copied{background:#f0fdf4;border-color:#bbf7d0;color:#15803d;}
+
+/* ── DESCRIPTION BOX ── */
+.desc-section h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:12px;color:var(--ink);}
+.desc-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;}
+.desc-text{font-size:.94rem;color:var(--ink2);line-height:1.8;}
+
+/* ── INFO CARD (right sticky) ── */
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:sticky;top:calc(var(--header-h) + 16px);box-shadow:0 4px 24px rgba(28,25,23,.07);}
 .info-cat{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
-.info-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35rem;line-height:1.25;color:var(--ink);margin-bottom:16px;}
+.info-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.25;color:var(--ink);margin-bottom:0;}
 .info-divider{height:1px;background:var(--border);margin:18px 0;}
 .info-price-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
 .info-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;color:var(--ink);display:flex;align-items:baseline;gap:4px;margin-bottom:20px;}
 .info-price .curr{font-size:.9rem;font-weight:600;opacity:.55;}
-.btn-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:15px 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 14px rgba(220,38,38,.3);}
-.btn-cta:hover{background:var(--accent-h);transform:translateY(-2px);box-shadow:0 8px 20px rgba(220,38,38,.35);}
+.btn-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:15px 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 14px rgba(220,38,38,.28);}
+.btn-cta:hover{background:var(--accent-h);transform:translateY(-2px);box-shadow:0 8px 22px rgba(220,38,38,.35);}
 .btn-cta:active{transform:scale(.98);}
 .btn-cta svg{flex-shrink:0;}
-.info-note{font-size:.75rem;color:var(--ink3);text-align:center;margin-top:12px;line-height:1.5;}
+.info-note{font-size:.74rem;color:var(--ink3);text-align:center;margin-top:11px;line-height:1.55;}
 .info-note a{color:var(--accent);text-decoration:none;}
 .info-note a:hover{text-decoration:underline;}
 
-/* TRUST BADGES */
-.trust-badges{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
+/* TRUST */
+.trust-badges{display:flex;flex-direction:column;gap:9px;margin-top:4px;}
 .trust-item{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--ink2);}
 .trust-item svg{color:var(--accent);flex-shrink:0;}
 
-/* DESCRIPTION SECTION */
-.desc-section{grid-column:1;margin-top:0;}
-.desc-section h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:14px;color:var(--ink);}
-.desc-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
-.desc-text{font-size:.95rem;color:var(--ink2);line-height:1.75;}
-
-/* RELATED */
-.related-section{grid-column:1/-1;margin-top:16px;}
-.related-section h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:18px;}
-.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
-
-/* MINI CARD (related) */
+/* ── RELATED ── */
+.related-section{grid-column:1/-1;margin-top:8px;}
+.related-section h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:16px;}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
 .mini-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;}
 .mini-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(28,25,23,.1);border-color:rgba(220,38,38,.2);}
 .mini-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg2);display:block;}
 .mini-thumb-ph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--bg2),var(--bg));display:flex;align-items:center;justify-content:center;color:var(--ink3);}
-.mini-body{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:4px;}
-.mini-cat{font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);}
-.mini-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.88rem;line-height:1.3;color:var(--ink);}
-.mini-price{font-size:.82rem;font-weight:600;color:var(--ink2);margin-top:auto;padding-top:8px;}
+.mini-body{padding:11px 13px 13px;flex:1;display:flex;flex-direction:column;gap:4px;}
+.mini-cat{font-size:.67rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);}
+.mini-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.86rem;line-height:1.3;color:var(--ink);}
+.mini-price{font-size:.8rem;font-weight:600;color:var(--ink2);margin-top:auto;padding-top:7px;}
 
-/* LOADING */
+/* ── LOADING ── */
 .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px;}
 .spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .loading p{color:var(--ink3);font-size:.88rem;}
 
-/* NOT FOUND */
-.not-found{grid-column:1/-1;text-align:center;padding:80px 20px;}
+/* ── NOT FOUND ── */
+.not-found{text-align:center;padding:80px 20px;}
 .not-found svg{opacity:.1;margin-bottom:20px;}
 .not-found h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:700;color:var(--ink2);margin-bottom:8px;}
-.not-found p{color:var(--ink3);font-size:.9rem;margin-bottom:20px;}
+.not-found p{color:var(--ink3);font-size:.9rem;margin-bottom:24px;}
 
-/* FOOTER */
+/* ── FOOTER ── */
 footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;padding:26px 24px;font-size:.76rem;}
 footer strong{color:rgba(255,255,255,.65);}
 
-/* RESPONSIVE */
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════════════ */
 @media(max-width:760px){
-  .main{grid-template-columns:1fr;gap:20px;}
-  .info-card{position:static;order:-1;}
-  .desc-section{grid-column:1;}
-  .related-section{grid-column:1;}
+  /* Layout vira coluna única */
+  .main{
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:16px 16px 60px;
+  }
+
+  /* Imagem aparece PRIMEIRO no mobile com proporção maior */
+  .left-col{order:1;}
+  .info-card{order:0;position:static;}
+
+  /* Imagem ocupa mais espaço no mobile */
+  .product-image-wrap{
+    aspect-ratio:4/3;   /* mais alta no mobile */
+    border-radius:12px;
+  }
+  .product-image-wrap img{
+    object-fit:cover;
+    width:100%;
+    height:100%;
+  }
+
   .info-title{font-size:1.2rem;}
-  .info-price{font-size:1.7rem;}
+  .info-price{font-size:1.75rem;}
+  .info-card{padding:20px;}
+
+  /* Share buttons rolam horizontalmente no mobile */
+  .share-buttons{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+  .share-buttons::-webkit-scrollbar{display:none;}
+  .share-btn{flex-shrink:0;}
+
+  .related-section{grid-column:1;}
+  .desc-section{order:2;}
 }
+
 @media(max-width:600px){
   header{padding:0 16px;}
-  .breadcrumb{padding:12px 16px 0;}
+  .breadcrumb{padding:12px 16px 0;font-size:.75rem;}
   .ad-wrap{padding:12px 16px 0;}
-  .main{padding:16px 16px 60px;}
-  .info-card{padding:20px;}
-  .desc-box{padding:18px;}
+  .share-bar{padding:14px 16px;}
+  .desc-box{padding:16px;}
 }
+
 ::-webkit-scrollbar{width:5px;height:5px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--bg2);border-radius:3px;}
@@ -127,7 +203,7 @@ footer strong{color:rgba(255,255,255,.65);}
 <body>
 
 <header>
-  <a class="logo" href="index.html"><div class="logo-dot"></div><span id="store-name"> I &hearts; MEUS</span> <span style="color: #dc2626;">ACHADINHOS</span></a>
+  <a class="logo" href="index.html"><div class="logo-dot"></div><span id="store-name">Loja Digital</span></a>
   <div class="header-spacer"></div>
   <a class="back-link" href="index.html">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -135,42 +211,61 @@ footer strong{color:rgba(255,255,255,.65);}
   </a>
 </header>
 
-<!-- CONTEÚDO CARREGADO VIA JS -->
 <div id="page-wrap">
   <div class="loading"><div class="spinner"></div><p>Carregando produto…</p></div>
 </div>
 
 <footer>
-  <p>© <span id="yr"></span> <strong id="footer-store">I &hearts; MEUS ACHADINHOS</strong> · Todos os direitos reservados</p>
+  <p>© <span id="yr"></span> <strong id="footer-store">Loja Digital</strong> · Todos os direitos reservados</p>
 </footer>
 
 <script>
 const DB = "https://acervo-digital-40f39-default-rtdb.firebaseio.com";
-
-// Pega o ID da URL: produto.html?id=XXXX
 const params = new URLSearchParams(location.search);
 const PID    = params.get('id');
 
+// ── INIT ─────────────────────────────────────────
 async function init() {
-  // Carrega settings
+  // Settings
   try {
     const r = await fetch(`${DB}/settings.json`);
     const s = await r.json();
     if (s?.name) {
       document.getElementById('store-name').textContent   = s.name;
       document.getElementById('footer-store').textContent = s.name;
+      document.getElementById('og-site').content          = s.name;
     }
   } catch(e) {}
 
   if (!PID) { renderNotFound(); return; }
 
-  // Carrega produto específico
+  // Produto
   try {
     const r = await fetch(`${DB}/products/${PID}.json`);
     const p = await r.json();
     if (!p) { renderNotFound(); return; }
     p.id = PID;
-    document.title = (p.title || 'Produto') + ' · ' + (document.getElementById('store-name').textContent || 'Loja Digital');
+
+    // Atualiza título e meta tags de Open Graph / Twitter Card
+    const storeName = document.getElementById('store-name').textContent;
+    const pageTitle = `${p.title} · ${storeName}`;
+    document.title = pageTitle;
+
+    const pageURL = location.href;
+    const desc    = p.desc ? p.desc.slice(0, 160) : `Confira ${p.title} na ${storeName}.`;
+
+    // Open Graph
+    setMeta('og-title',  pageTitle);
+    setMeta('og-desc',   desc);
+    setMeta('og-url',    pageURL);
+    setMeta('og-image',  p.image || '');
+    // Twitter Card
+    setMeta('tw-title',  pageTitle);
+    setMeta('tw-desc',   desc);
+    setMeta('tw-image',  p.image || '');
+    // Meta description
+    setMeta('meta-desc', desc);
+
     renderProduct(p);
     loadRelated(p);
   } catch(e) {
@@ -178,53 +273,143 @@ async function init() {
   }
 }
 
+function setMeta(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.setAttribute('content', val);
+}
+
+// ── RENDER PRODUTO ────────────────────────────────
 function renderProduct(p) {
-  const wrap = document.getElementById('page-wrap');
+  const wrap    = document.getElementById('page-wrap');
+  const pageURL = location.href;
 
   const imgHTML = p.image
-    ? `<img src="${x(p.image)}" alt="${x(p.title)}" onerror="this.parentElement.innerHTML='<div class=product-no-img><svg width=60 height=60 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/><circle cx=8.5 cy=8.5 r=1.5/><path d=&quot;M21 15l-5-5L5 21&quot;/></svg></div>'">`
-    : `<div class="product-no-img"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>`;
+    ? `<img src="${x(p.image)}" alt="${x(p.title)}"
+         onerror="this.parentElement.innerHTML='<div class=product-no-img><svg width=60 height=60 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/><circle cx=8.5 cy=8.5 r=1.5/><path d=&quot;M21 15l-5-5L5 21&quot;/></svg></div>'">`
+    : `<div class="product-no-img">
+         <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+           <rect x="3" y="3" width="18" height="18" rx="2"/>
+           <circle cx="8.5" cy="8.5" r="1.5"/>
+           <path d="M21 15l-5-5L5 21"/>
+         </svg>
+       </div>`;
 
-  const priceHTML = p.price
-    ? `<div class="info-price"><span class="curr">R$</span>${x(p.price)}</div>`
-    : '';
+  // URLs de compartilhamento
+  const enc     = encodeURIComponent(pageURL);
+  const encText = encodeURIComponent(`${p.title} — confira este produto!`);
+  const waURL   = `https://wa.me/?text=${encodeURIComponent(p.title + '\n' + pageURL)}`;
+  const fbURL   = `https://www.facebook.com/sharer/sharer.php?u=${enc}`;
+  const twURL   = `https://twitter.com/intent/tweet?url=${enc}&text=${encText}`;
+  const tgURL   = `https://t.me/share/url?url=${enc}&text=${encText}`;
 
   wrap.innerHTML = `
     <!-- BREADCRUMB -->
     <div class="breadcrumb">
       <a href="index.html">Loja</a>
-      <span>›</span>
-      ${p.category ? `<a href="index.html">${x(p.category)}</a><span>›</span>` : ''}
-      <span style="color:var(--ink2)">${x(p.title)}</span>
+      <span class="sep">›</span>
+      ${p.category ? `<a href="index.html">${x(p.category)}</a><span class="sep">›</span>` : ''}
+      <span style="color:var(--ink2);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x(p.title)}</span>
     </div>
 
     <!-- AD TOP -->
     <div class="ad-wrap">
       <div class="ad-slot">
-        <!-- Cole o código Google AdSense aqui -->
+        <!-- Cole o código Google AdSense 728×90 aqui -->
         <span>Publicidade</span><small>728×90 · Leaderboard</small>
       </div>
     </div>
 
-    <!-- MAIN -->
+    <!-- GRID PRINCIPAL -->
     <div class="main">
 
-      <!-- IMAGEM (coluna esquerda) -->
-      <div>
+      <!-- ── COLUNA ESQUERDA ── -->
+      <div class="left-col">
+
+        <!-- IMAGEM -->
         <div class="product-image-wrap">
           ${imgHTML}
           ${p.category ? `<span class="product-cat-badge">${x(p.category)}</span>` : ''}
         </div>
-      </div>
 
-      <!-- INFO CARD (coluna direita sticky) -->
+        <!-- COMPARTILHAR -->
+        <div class="share-bar">
+          <div class="share-label">Compartilhar este produto</div>
+          <div class="share-buttons">
+
+            <!-- WhatsApp -->
+            <a class="share-btn wa" href="${x(waURL)}" target="_blank" rel="noopener" title="Compartilhar no WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L.057 23.571a.75.75 0 0 0 .921.921l5.823-1.498A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.528-5.205-1.441l-.372-.22-3.854.991.999-3.745-.242-.387A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+              </svg>
+              WhatsApp
+            </a>
+
+            <!-- Facebook -->
+            <a class="share-btn fb" href="${x(fbURL)}" target="_blank" rel="noopener" title="Compartilhar no Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+              Facebook
+            </a>
+
+            <!-- Twitter/X -->
+            <a class="share-btn tw" href="${x(twURL)}" target="_blank" rel="noopener" title="Compartilhar no X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              X (Twitter)
+            </a>
+
+            <!-- Telegram -->
+            <a class="share-btn tg" href="${x(tgURL)}" target="_blank" rel="noopener" title="Compartilhar no Telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              Telegram
+            </a>
+
+            <!-- Instagram (copia link para colar nos Stories/Direct) -->
+            <button class="share-btn ig" id="ig-btn" onclick="copyInstagram()" title="Compartilhar no Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+              </svg>
+              <span id="ig-label">Instagram</span>
+            </button>
+
+            <!-- Copiar link -->
+            <button class="share-btn copy" id="copy-btn" onclick="copyLink()" title="Copiar link">
+              <svg id="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span id="copy-label">Copiar link</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- DESCRIÇÃO -->
+        ${p.desc ? `
+        <div class="desc-section">
+          <h2>Sobre este produto</h2>
+          <div class="desc-box">
+            <p class="desc-text">${x(p.desc).replace(/\n/g,'<br>')}</p>
+          </div>
+        </div>` : ''}
+
+      </div><!-- /left-col -->
+
+      <!-- ── INFO CARD (direita) ── -->
       <div class="info-card">
         ${p.category ? `<div class="info-cat">${x(p.category)}</div>` : ''}
         <div class="info-title">${x(p.title)}</div>
 
         <div class="info-divider"></div>
 
-        ${p.price ? `<div class="info-price-label">Valor do investimento</div>${priceHTML}` : ''}
+        ${p.price ? `
+          <div class="info-price-label">Valor do investimento</div>
+          <div class="info-price"><span class="curr">R$</span>${x(p.price)}</div>
+        ` : ''}
 
         <a class="btn-cta" href="${x(p.url)}" target="_blank" rel="noopener">
           Quero comprar agora
@@ -232,8 +417,8 @@ function renderProduct(p) {
         </a>
 
         <p class="info-note">
-          Você será direcionado para a página segura de pagamento<br>
-          na <a href="${x(p.url)}" target="_blank" rel="noopener">plataforma oficial do produto</a>.
+          Você será direcionado para a página segura de pagamento na
+          <a href="${x(p.url)}" target="_blank" rel="noopener">plataforma Hotmart</a>.
         </p>
 
         <div class="info-divider"></div>
@@ -254,57 +439,100 @@ function renderProduct(p) {
         </div>
       </div>
 
-      <!-- DESCRIÇÃO -->
-      ${p.desc ? `
-      <div class="desc-section">
-        <h2>Sobre este produto</h2>
-        <div class="desc-box">
-          <p class="desc-text">${x(p.desc).replace(/\n/g,'<br>')}</p>
-        </div>
-      </div>` : ''}
-
-      <!-- PRODUTOS RELACIONADOS (inserido via JS) -->
+      <!-- ── RELACIONADOS ── -->
       <div class="related-section" id="related-section" style="display:none;">
         <h2>Você também pode gostar</h2>
         <div class="related-grid" id="related-grid"></div>
       </div>
 
-    </div>
+    </div><!-- /main -->
 
     <!-- AD BOTTOM -->
-    <div class="ad-wrap" style="padding-bottom:24px;max-width:900px;margin:0 auto;">
+    <div class="ad-wrap" style="padding-bottom:24px;">
       <div class="ad-slot">
-        <!-- Cole o código Google AdSense aqui -->
+        <!-- Cole o código Google AdSense 728×90 aqui -->
         <span>Publicidade</span><small>728×90 · Leaderboard</small>
       </div>
     </div>
   `;
 }
 
+// ── COPY INSTAGRAM ───────────────────────────────
+// O Instagram não permite compartilhar links externos via URL,
+// então copiamos o link para o usuário colar nos Stories ou Direct.
+function copyInstagram() {
+  navigator.clipboard.writeText(location.href).then(() => {
+    const btn   = document.getElementById('ig-btn');
+    const label = document.getElementById('ig-label');
+    if (!btn) return;
+    btn.classList.add('copied');
+    label.textContent = 'Link copiado!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      label.textContent = 'Instagram';
+    }, 2500);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = location.href;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    const label = document.getElementById('ig-label');
+    if (label) { label.textContent = 'Link copiado!'; setTimeout(() => label.textContent = 'Instagram', 2500); }
+  });
+}
+
+// ── COPY LINK ────────────────────────────────────
+function copyLink() {
+  navigator.clipboard.writeText(location.href).then(() => {
+    const btn   = document.getElementById('copy-btn');
+    const label = document.getElementById('copy-label');
+    const icon  = document.getElementById('copy-icon');
+    if (!btn) return;
+    btn.classList.add('copied');
+    label.textContent = 'Link copiado!';
+    icon.innerHTML = `<polyline points="20 6 9 17 4 12"/>`;
+    icon.setAttribute('stroke-width','2.5');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      label.textContent = 'Copiar link';
+      icon.innerHTML = `<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`;
+      icon.setAttribute('stroke-width','2');
+    }, 2500);
+  }).catch(() => {
+    // Fallback para navegadores mais antigos
+    const ta = document.createElement('textarea');
+    ta.value = location.href;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    const label = document.getElementById('copy-label');
+    if (label) { label.textContent = 'Copiado!'; setTimeout(() => label.textContent = 'Copiar link', 2500); }
+  });
+}
+
+// ── RELATED PRODUCTS ─────────────────────────────
 async function loadRelated(current) {
   try {
     const r    = await fetch(`${DB}/products.json`);
     const data = await r.json();
     if (!data) return;
-
-    let all = Object.entries(data).map(([id, v]) => ({ id, ...v }));
-
-    // Prioriza mesma categoria, exclui o atual, limita a 4
+    let all  = Object.entries(data).map(([id, v]) => ({ id, ...v }));
     const same  = all.filter(p => p.id !== current.id && p.category && p.category === current.category);
     const other = all.filter(p => p.id !== current.id && p.category !== current.category);
     const related = [...same, ...other].slice(0, 4);
-
     if (!related.length) return;
-
     const section = document.getElementById('related-section');
     const grid    = document.getElementById('related-grid');
     if (!section || !grid) return;
-
     section.style.display = 'block';
     grid.innerHTML = related.map(p => `
       <a class="mini-card" href="produto.html?id=${x(p.id)}">
         ${p.image
-          ? `<img class="mini-thumb" src="${x(p.image)}" alt="${x(p.title)}" loading="lazy" onerror="this.outerHTML='<div class=mini-thumb-ph><svg width=28 height=28 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/></svg></div>'">`
+          ? `<img class="mini-thumb" src="${x(p.image)}" alt="${x(p.title)}" loading="lazy"
+               onerror="this.outerHTML='<div class=mini-thumb-ph><svg width=28 height=28 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/></svg></div>'">`
           : `<div class="mini-thumb-ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>`}
         <div class="mini-body">
           ${p.category ? `<div class="mini-cat">${x(p.category)}</div>` : ''}
@@ -315,11 +543,15 @@ async function loadRelated(current) {
   } catch(e) {}
 }
 
+// ── NOT FOUND ────────────────────────────────────
 function renderNotFound() {
   document.getElementById('page-wrap').innerHTML = `
-    <div style="max-width:900px;margin:0 auto;padding:24px;">
+    <div style="max-width:960px;margin:0 auto;padding:24px;">
       <div class="not-found">
-        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          <line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
         <h2>Produto não encontrado</h2>
         <p>Este produto pode ter sido removido ou o link está incorreto.</p>
         <a href="index.html" class="btn-cta" style="display:inline-flex;width:auto;padding:12px 28px;">
@@ -330,6 +562,7 @@ function renderNotFound() {
     </div>`;
 }
 
+// ── ESCAPE ───────────────────────────────────────
 function x(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 document.getElementById('yr').textContent = new Date().getFullYear();
