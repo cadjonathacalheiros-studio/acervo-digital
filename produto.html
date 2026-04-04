@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto · Loja Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec;--bg2:#eae6de;--ink:#1c1917;--ink2:#57534e;--ink3:#a8a29e;
+  --accent:#dc2626;--accent-h:#b91c1c;--card:#fff;
+  --border:rgba(28,25,23,.1);--radius:16px;--header-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Instrument Sans',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(244,241,236,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;}
+.logo-dot{width:9px;height:9px;background:var(--accent);border-radius:50%;flex-shrink:0;}
+.header-spacer{flex:1;}
+.back-link{font-size:.82rem;color:var(--ink2);text-decoration:none;display:flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;transition:all .2s;white-space:nowrap;}
+.back-link:hover{color:var(--ink);border-color:var(--ink3);}
+.back-link svg{flex-shrink:0;}
+
+/* BREADCRUMB */
+.breadcrumb{max-width:900px;margin:0 auto;padding:16px 24px 0;display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ink3);}
+.breadcrumb a{color:var(--ink3);text-decoration:none;transition:color .15s;}
+.breadcrumb a:hover{color:var(--accent);}
+.breadcrumb span{opacity:.5;}
+
+/* AD */
+.ad-wrap{padding:16px 24px 0;max-width:900px;margin:0 auto;}
+.ad-slot{border:1px dashed rgba(28,25,23,.12);border-radius:12px;background:rgba(28,25,23,.02);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;padding:14px;min-height:80px;}
+.ad-slot small{font-size:.62rem;opacity:.45;}
+
+/* MAIN LAYOUT */
+.main{max-width:900px;margin:0 auto;padding:24px 24px 80px;display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start;}
+
+/* IMAGE SIDE */
+.product-image-wrap{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg2);aspect-ratio:16/9;box-shadow:0 8px 40px rgba(28,25,23,.1);}
+.product-image-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.product-no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink3);background:linear-gradient(135deg,var(--bg2),var(--bg));}
+.product-cat-badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
+
+/* INFO CARD (sticky sidebar) */
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:sticky;top:calc(var(--header-h) + 20px);box-shadow:0 4px 24px rgba(28,25,23,.07);}
+.info-cat{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.info-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35rem;line-height:1.25;color:var(--ink);margin-bottom:16px;}
+.info-divider{height:1px;background:var(--border);margin:18px 0;}
+.info-price-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+.info-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;color:var(--ink);display:flex;align-items:baseline;gap:4px;margin-bottom:20px;}
+.info-price .curr{font-size:.9rem;font-weight:600;opacity:.55;}
+.btn-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:15px 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 14px rgba(220,38,38,.3);}
+.btn-cta:hover{background:var(--accent-h);transform:translateY(-2px);box-shadow:0 8px 20px rgba(220,38,38,.35);}
+.btn-cta:active{transform:scale(.98);}
+.btn-cta svg{flex-shrink:0;}
+.info-note{font-size:.75rem;color:var(--ink3);text-align:center;margin-top:12px;line-height:1.5;}
+.info-note a{color:var(--accent);text-decoration:none;}
+.info-note a:hover{text-decoration:underline;}
+
+/* TRUST BADGES */
+.trust-badges{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--ink2);}
+.trust-item svg{color:var(--accent);flex-shrink:0;}
+
+/* DESCRIPTION SECTION */
+.desc-section{grid-column:1;margin-top:0;}
+.desc-section h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:14px;color:var(--ink);}
+.desc-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;}
+.desc-text{font-size:.95rem;color:var(--ink2);line-height:1.75;}
+
+/* RELATED */
+.related-section{grid-column:1/-1;margin-top:16px;}
+.related-section h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:18px;}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+
+/* MINI CARD (related) */
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.mini-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(28,25,23,.1);border-color:rgba(220,38,38,.2);}
+.mini-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg2);display:block;}
+.mini-thumb-ph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--bg2),var(--bg));display:flex;align-items:center;justify-content:center;color:var(--ink3);}
+.mini-body{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:4px;}
+.mini-cat{font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);}
+.mini-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.88rem;line-height:1.3;color:var(--ink);}
+.mini-price{font-size:.82rem;font-weight:600;color:var(--ink2);margin-top:auto;padding-top:8px;}
+
+/* LOADING */
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px;}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading p{color:var(--ink3);font-size:.88rem;}
+
+/* NOT FOUND */
+.not-found{grid-column:1/-1;text-align:center;padding:80px 20px;}
+.not-found svg{opacity:.1;margin-bottom:20px;}
+.not-found h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:700;color:var(--ink2);margin-bottom:8px;}
+.not-found p{color:var(--ink3);font-size:.9rem;margin-bottom:20px;}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;padding:26px 24px;font-size:.76rem;}
+footer strong{color:rgba(255,255,255,.65);}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  .main{grid-template-columns:1fr;gap:20px;}
+  .info-card{position:static;order:-1;}
+  .desc-section{grid-column:1;}
+  .related-section{grid-column:1;}
+  .info-title{font-size:1.2rem;}
+  .info-price{font-size:1.7rem;}
+}
+@media(max-width:600px){
+  header{padding:0 16px;}
+  .breadcrumb{padding:12px 16px 0;}
+  .ad-wrap{padding:12px 16px 0;}
+  .main{padding:16px 16px 60px;}
+  .info-card{padding:20px;}
+  .desc-box{padding:18px;}
+}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--bg2);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html"><div class="logo-dot"></div><span id="store-name"> I &hearts; MEUS</span> <span style="color: #dc2626;">ACHADINHOS</span></a>
+  <div class="header-spacer"></div>
+  <a class="back-link" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Voltar à loja
+  </a>
+</header>
+
+<!-- CONTEÚDO CARREGADO VIA JS -->
+<div id="page-wrap">
+  <div class="loading"><div class="spinner"></div><p>Carregando produto…</p></div>
+</div>
+
+<footer>
+  <p>© <span id="yr"></span> <strong id="footer-store">I &hearts; MEUS ACHADINHOS</strong> · Todos os direitos reservados</p>
+</footer>
+
+<script>
+const DB = "https://acervo-digital-40f39-default-rtdb.firebaseio.com";
+
+// Pega o ID da URL: produto.html?id=XXXX
+const params = new URLSearchParams(location.search);
+const PID    = params.get('id');
+
+async function init() {
+  // Carrega settings
+  try {
+    const r = await fetch(`${DB}/settings.json`);
+    const s = await r.json();
+    if (s?.name) {
+      document.getElementById('store-name').textContent   = s.name;
+      document.getElementById('footer-store').textContent = s.name;
+    }
+  } catch(e) {}
+
+  if (!PID) { renderNotFound(); return; }
+
+  // Carrega produto específico
+  try {
+    const r = await fetch(`${DB}/products/${PID}.json`);
+    const p = await r.json();
+    if (!p) { renderNotFound(); return; }
+    p.id = PID;
+    document.title = (p.title || 'Produto') + ' · ' + (document.getElementById('store-name').textContent || 'Loja Digital');
+    renderProduct(p);
+    loadRelated(p);
+  } catch(e) {
+    renderNotFound();
+  }
+}
+
+function renderProduct(p) {
+  const wrap = document.getElementById('page-wrap');
+
+  const imgHTML = p.image
+    ? `<img src="${x(p.image)}" alt="${x(p.title)}" onerror="this.parentElement.innerHTML='<div class=product-no-img><svg width=60 height=60 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/><circle cx=8.5 cy=8.5 r=1.5/><path d=&quot;M21 15l-5-5L5 21&quot;/></svg></div>'">`
+    : `<div class="product-no-img"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>`;
+
+  const priceHTML = p.price
+    ? `<div class="info-price"><span class="curr">R$</span>${x(p.price)}</div>`
+    : '';
+
+  wrap.innerHTML = `
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a href="index.html">Loja</a>
+      <span>›</span>
+      ${p.category ? `<a href="index.html">${x(p.category)}</a><span>›</span>` : ''}
+      <span style="color:var(--ink2)">${x(p.title)}</span>
+    </div>
+
+    <!-- AD TOP -->
+    <div class="ad-wrap">
+      <div class="ad-slot">
+        <!-- Cole o código Google AdSense aqui -->
+        <span>Publicidade</span><small>728×90 · Leaderboard</small>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- IMAGEM (coluna esquerda) -->
+      <div>
+        <div class="product-image-wrap">
+          ${imgHTML}
+          ${p.category ? `<span class="product-cat-badge">${x(p.category)}</span>` : ''}
+        </div>
+      </div>
+
+      <!-- INFO CARD (coluna direita sticky) -->
+      <div class="info-card">
+        ${p.category ? `<div class="info-cat">${x(p.category)}</div>` : ''}
+        <div class="info-title">${x(p.title)}</div>
+
+        <div class="info-divider"></div>
+
+        ${p.price ? `<div class="info-price-label">Valor do investimento</div>${priceHTML}` : ''}
+
+        <a class="btn-cta" href="${x(p.url)}" target="_blank" rel="noopener">
+          Quero comprar agora
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <p class="info-note">
+          Você será direcionado para a página segura de pagamento<br>
+          na <a href="${x(p.url)}" target="_blank" rel="noopener">plataforma oficial do produto</a>.
+        </p>
+
+        <div class="info-divider"></div>
+
+        <div class="trust-badges">
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Compra 100% segura
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Acesso imediato após pagamento
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Garantia de 7 dias
+          </div>
+        </div>
+      </div>
+
+      <!-- DESCRIÇÃO -->
+      ${p.desc ? `
+      <div class="desc-section">
+        <h2>Sobre este produto</h2>
+        <div class="desc-box">
+          <p class="desc-text">${x(p.desc).replace(/\n/g,'<br>')}</p>
+        </div>
+      </div>` : ''}
+
+      <!-- PRODUTOS RELACIONADOS (inserido via JS) -->
+      <div class="related-section" id="related-section" style="display:none;">
+        <h2>Você também pode gostar</h2>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- AD BOTTOM -->
+    <div class="ad-wrap" style="padding-bottom:24px;max-width:900px;margin:0 auto;">
+      <div class="ad-slot">
+        <!-- Cole o código Google AdSense aqui -->
+        <span>Publicidade</span><small>728×90 · Leaderboard</small>
+      </div>
+    </div>
+  `;
+}
+
+async function loadRelated(current) {
+  try {
+    const r    = await fetch(`${DB}/products.json`);
+    const data = await r.json();
+    if (!data) return;
+
+    let all = Object.entries(data).map(([id, v]) => ({ id, ...v }));
+
+    // Prioriza mesma categoria, exclui o atual, limita a 4
+    const same  = all.filter(p => p.id !== current.id && p.category && p.category === current.category);
+    const other = all.filter(p => p.id !== current.id && p.category !== current.category);
+    const related = [...same, ...other].slice(0, 4);
+
+    if (!related.length) return;
+
+    const section = document.getElementById('related-section');
+    const grid    = document.getElementById('related-grid');
+    if (!section || !grid) return;
+
+    section.style.display = 'block';
+    grid.innerHTML = related.map(p => `
+      <a class="mini-card" href="produto.html?id=${x(p.id)}">
+        ${p.image
+          ? `<img class="mini-thumb" src="${x(p.image)}" alt="${x(p.title)}" loading="lazy" onerror="this.outerHTML='<div class=mini-thumb-ph><svg width=28 height=28 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2/></svg></div>'">`
+          : `<div class="mini-thumb-ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>`}
+        <div class="mini-body">
+          ${p.category ? `<div class="mini-cat">${x(p.category)}</div>` : ''}
+          <div class="mini-title">${x(p.title)}</div>
+          ${p.price ? `<div class="mini-price">R$ ${x(p.price)}</div>` : ''}
+        </div>
+      </a>`).join('');
+  } catch(e) {}
+}
+
+function renderNotFound() {
+  document.getElementById('page-wrap').innerHTML = `
+    <div style="max-width:900px;margin:0 auto;padding:24px;">
+      <div class="not-found">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <h2>Produto não encontrado</h2>
+        <p>Este produto pode ter sido removido ou o link está incorreto.</p>
+        <a href="index.html" class="btn-cta" style="display:inline-flex;width:auto;padding:12px 28px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Voltar à loja
+        </a>
+      </div>
+    </div>`;
+}
+
+function x(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+init();
+</script>
+</body>
+</html>

@@ -25,10 +25,11 @@ header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(
 
 /* HERO */
 .hero{background:var(--ink);color:#fff;padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+.hero-desc{ margin-top: 30px;}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(220,38,38,.22),transparent 60%);pointer-events:none;}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:4px 14px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:18px;}
 .hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:12px;}
-.hero h1 em{color:var(--accent);font-style:normal;}
+.hero h1 em{color:var(--accent);font-style:normal; margin-top: 10px;}
 .hero p{color:rgba(255,255,255,.5);font-size:clamp(.88rem,2vw,.98rem);max-width:400px;margin:0 auto;line-height:1.65;}
 
 /* AD SLOTS */
@@ -125,7 +126,7 @@ footer strong{color:rgba(255,255,255,.65);}
 <body>
 
 <header>
-  <div class="logo"><div class="logo-dot"></div><span id="store-name">Loja Digital</span></div>
+   <a class="logo" href="index.html"><div class="logo-dot"></div><span id="store-name"> I &hearts; MEUS</span> <span style="color: #dc2626;">ACHADINHOS</span></a>
   <div class="header-spacer"></div>
   <a class="admin-link" href="admin.html">⚙ Admin</a>
 </header>
@@ -133,10 +134,10 @@ footer strong{color:rgba(255,255,255,.65);}
 <section class="hero">
   <div class="hero-eyebrow">
     <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
-    Produtos Digitais
+    Produtos Digitais, Físicos, Ferrmaentas e muito mais
   </div>
-  <h1 id="hero-title">Conteúdo que<br><em>transforma resultados</em></h1>
-  <p id="hero-desc">Cursos, e-books e ferramentas selecionados para acelerar o seu crescimento.</p>
+  <h1 id="hero-title">links de produtos oficiais das principais lojas<br><em>Shopee - Mercado Livre - Amazon - Kiwify - Hotmart</em></h1>
+  <p id="hero-desc">Os melhores achadinhos do mercado!</p>
 </section>
 
 <div class="ad-wrap">
@@ -183,7 +184,7 @@ footer strong{color:rgba(255,255,255,.65);}
 </div>
 
 <footer>
-  <p>© <span id="yr"></span> <strong id="footer-store">Loja Digital</strong> · Todos os direitos reservados</p>
+  <p>© <span id="yr"></span> <strong id="footer-store">I LOVE MEUS ACHADINHOS</strong> · Todos os direitos reservados</p>
 </footer>
 
 <script>
@@ -307,7 +308,7 @@ function renderGrid(list) {
     return;
   }
   g.innerHTML = list.map((p, i) => `
-    <a class="card" href="${x(p.url)}" target="_blank" rel="noopener" style="animation-delay:${i*.05}s">
+    <a class="card" href="produto.html?id=${x(p.id)}" style="animation-delay:${i*.05}s">
       <div class="card-img">
         ${p.image
           ? `<img src="${x(p.image)}" alt="${x(p.title)}" loading="lazy"
@@ -321,8 +322,8 @@ function renderGrid(list) {
         ${p.desc ? `<div class="card-desc">${x(p.desc)}</div>` : ''}
         <div class="card-footer">
           <div class="card-price"><span class="curr">R$</span>${x(p.price||'—')}</div>
-          <button class="btn-buy" onclick="event.preventDefault();window.open('${x(p.url)}','_blank')">
-            Comprar
+          <button class="btn-buy" onclick="event.preventDefault();location.href='produto.html?id=${x(p.id)}'">
+            Ver produto
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
